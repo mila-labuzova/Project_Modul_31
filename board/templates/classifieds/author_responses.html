@@ -1,0 +1,97 @@
+{% extends 'default.html' %}
+
+{% block title %}
+    Мои отклики
+{% endblock title %}
+
+{% block content %}
+
+<div class="container mt-5">
+    <div class="row justify-content-center">
+        <div class="col-md-9">
+
+            <h2 class="h3 mb-4 text-center text-uppercase">
+                Отклики на ваши объявления
+            </h2>
+
+            <!-- фильтрация откликов -->
+            <div class="card border-dark rounded-4 shadow-sm mb-4">
+                <div class="card-body p-3 bg-light">
+                    <form method="get" class="row align-items-center g-3">
+                        <div class="col-md-3 text-md-end">
+                            {{ filterset.form.as_p }}
+                            <button class="btn btn-outline-success btn-sm px-4 rounded-pill" type="submit">
+                                Фильтровать
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+
+            <!-- все отклики -->
+            {% if responses %}
+                <div class="d-flex flex-column gap-3">
+                    {% for resp in responses %}
+                        <div class="card rounded-4 shadow-sm">
+                            <div class="card-body p-4 bg-white">
+                                <div class="d-flex justify-content-between align-items-start mb-2">
+                                    <div>
+                                        <span class="text-muted small">
+                                            К объявлению:
+                                        </span>
+                                        <a href="{% url 'ad' resp.ad.pk %}" class="fw-bold text-dark text-decoration-none">
+                                            «{{ resp.ad.title }}»
+                                        </a>
+                                        <br>
+                                        <span class="text-muted small">
+                                            Отправитель:
+                                        </span>
+                                        <strong class="text-dark">
+                                            {{ resp.user.username }}
+                                        </strong>
+                                        <br>
+                                        <span class="text-muted small">
+                                            Дата: {{ resp.created_at }}
+                                        </span>
+                                    </div>
+                                    <hr class="my-2">
+                                    <p class="card-text text-dark mt-2 fs-5">
+                                        {{ resp.text }}
+                                    </p>
+                                    <div>
+                                        {% if resp.status == 'pending' %}
+                                            <a href="{% url 'accept_response' resp.id %}" class="btn btn-outline-success btn-sm px-4 rounded-pill">
+                                            Принять
+                                        </a>
+                                            <a href="{% url 'reject_response' resp.id %}" class="btn btn-danger btn-sm px-4 rounded-pill">
+                                            Отклонить
+                                        </a>
+                                        {% elif resp.status == 'accepted' %}
+                                            <span class="text-success small">
+                                                Вы приняли отклик
+                                            </span>
+                                        {% else %}
+                                            <span class="text-danger small ">
+                                                Вы отклонили отклик
+                                            </span>
+                                        {% endif %}
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    {% endfor %}
+                </div>
+            {% else %}
+                <div class="text-center my-5 py-4">
+                    <p class="text-muted fs-5">
+                        Откликов нет.
+                    </p>
+                </div>
+            {% endif %}
+
+        </div>
+    </div>
+</div>
+
+
+{% endblock content %}

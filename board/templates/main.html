@@ -1,0 +1,48 @@
+{% extends 'default.html '%}
+
+
+{% block title %}
+    Главная страница
+{% endblock title %}
+
+{% block content %}
+{% load cache %}
+    <header class="py-5">
+        <div class="container px-5">
+            <div class="row gx-5 justify-content-center">
+                <div class="col-lg-6">
+                    <div class="text-center my-5">
+                        {% cache 300 header %}
+                        <h1 class="display-5 fw-bolder text-dark mb-2">
+                            Доска объявлений
+                        </h1>
+                         {% endcache %}
+                        <br>
+                        <br>
+                        <div class="d-grid gap-3 d-sm-flex justify-content-sm-center">
+                            {% cache 300 nav %}
+                            <a class="btn btn-success btn-lg px-4 me-sm-3" href="{% url 'ads' %}">
+                                Все объявления
+                            </a>
+                            <a class="btn btn-outline-success btn-lg px-4" href="{% url 'ad_create' %}">
+                                Добавить объявление
+                            </a>
+                            {% endcache %}
+
+                            {% if user.is_authenticated %}
+                            <a class="btn btn-outline-success btn-lg px-4" href="{% url 'my_responses' %}">
+                                Посмотреть отклики
+                            </a>
+
+                            {% else %}
+                            <a class="btn btn-outline-success btn-lg px-4" href="{% url 'account_signup' %}">
+                                Регистрация
+                            </a>
+                            {% endif %}
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+{% endblock content %}

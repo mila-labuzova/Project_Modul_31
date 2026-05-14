@@ -1,0 +1,6 @@
+.env
+.venv/
+__pycache__/
+.idea/
+board/cache_files/
+board/staticfiles/
